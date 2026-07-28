@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="/static/styles.css">
+    <title>NLF-SNAP</title>
+
+</head>
+
+<body>
+    
+    <canvas id="wave"></canvas>
+
+    <h1>NLF-SNAP</h1>
+
+    <div class="social">
+   
+        <span class="author">Andrés Sánchez Ortiz</span>
+        <a href="https://github.com/HAARVVVV" target="_blank" rel="noopener" aria-label="GitHub">
+        <img src="/static/github-icon-1-logo-svgrepo-com.svg" alt="GitHub">
+    
+    </a>
+    
+        <a href="https://www.linkedin.com/in/andres-so" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <img src="/static/linkedin-svgrepo-com.svg" alt="LinkedIn">
+    
+    </a>
+
+    </div>
+
+    <header class="hero">
+        
+        <div class="hero-text">
+
+            <p>NLF-SNAP (Noise-driven Latent Feature Synthesis Network for Audio Percussion) es una red neuronal profunda entrenada para sintetizar percusiones realistas de alta fidelidad. En lugar de reproducir muestras grabadas, se encarga de esculpir ruido blanco a partir de filtros que la propia red genera muestra a muestra.</p>
+            <p>El motor principal se trata de un autoencoder variacional condicionado por clase (C-VAE). Al elegir un tipo de instrumento percusivo (bombo, caja, hi-hat, tom, etc.) la red muestrea un vector latente y produce los coeficientes de un filtro FIR; ese filtro conforma el ruido gaussiano hasta darle el timbre y la envolvente del golpe. No hay samples: cada sonido nace del modelo en el momento.</p>
+            <p>Fue entrenada sobre cinco familias de percusión y aprende la firma espectral de cada una. El resultado es un sintetizador, no un reproductor, dos generaciones de la misma clase nunca serán idénticas.</p>
+        
+        </div>
+    
+        <div class="hero-diagram">
+            <img src="/static/diagrama.svg" alt="Arquitectura de NLF-SNAP: z y clase entran al decoder, que genera un filtro FIR para esculpir ruido gaussiano y producir el audio">
+        </div>
+    
+    </header>
+
+<p class="eyebrow">Pruébalo tú mismo</p>
+
+<div class="console">
+
+    <select id="percussion">
+
+        <option>HIHAT</option>
+        <option>KICK</option>
+        <option>SNARE</option>
+        <option>TOM</option>
+        <option>PERC</option>
+
+    </select>
+
+    <button id="sample">Generar</button>
+
+</div>
+
+<audio id="play" class="hidden" controls></audio>
+
+<div id="history"></div>
+
+<script src="/static/app.js"></script>
+
+
+
+</body>
+
+</html>

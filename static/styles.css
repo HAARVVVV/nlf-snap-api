@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Archivo+Black&display=swap');
+
+:root {
+    --void:    #0A0508;
+    --blood:   #B0243A;
+    --ember:   #E84D5B;
+    --ink:     #F4ECEE;
+    --ink-dim: #B89DA3;
+    --panel:   #140A0E;
+
+    --display: "Archivo Black", system-ui, sans-serif;
+    --body:    "Archivo", system-ui, sans-serif;
+    --mono:    ui-monospace, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 0;
+    color: var(--ink);
+    font-family: var(--body);
+    min-height: 100vh;
+}
+
+/* --- fondo en dos capas: degradado + grano --- */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(ellipse 45% 45% at 50% 32%, rgba(232, 60, 80, 0.9) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 55% at 50% 25%, rgba(150, 25, 50, 0.7) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 40% at 25% 10%, rgba(200, 40, 60, 0.5) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 40% at 82% 12%, rgba(200, 40, 60, 0.5) 0%, transparent 60%),
+        #1A0308;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.6;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* --- hero: dos columnas --- */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    max-width: 78rem;
+    margin: 0 auto;
+    padding: 5rem 2rem 3rem;
+}
+
+.hero-text { text-align: left; }
+
+h1 {
+    margin: 0;
+    padding: 4rem 2rem 0;
+    text-align: center;
+    font-family: var(--display);
+    font-size: clamp(2.5rem, 9vw, 7rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--void);
+    text-shadow: 0 2px 40px rgba(232, 77, 91, 0.4);
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 3rem;
+    align-items: center;
+    max-width: 82rem;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 1rem;
+}
+
+.eyebrow {
+    text-align: center;
+    margin: 2.5rem 0 1.5rem;
+    font-family: var(--display);
+    font-size: clamp(1.4rem, 3.5vw, 2.25rem);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-shadow: 0 0 25px rgba(232, 77, 91, 0.5);
+}
+
+.hero-diagram {
+    padding: 1.5rem;
+    background: rgba(10, 3, 6, 0.72);
+    border: 1px solid var(--ember);
+    border-radius: 10px;
+    box-shadow: 0 0 40px rgba(232, 77, 91, 0.15), inset 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.hero-diagram img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* --- consola --- */
+
+.console {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    max-width: 78rem;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+#percussion, #sample {
+    padding: 0.7rem 1.5rem;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    border: 1px solid rgba(244, 236, 238, 0.15);
+}
+
+#percussion {
+    appearance: none;
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23E84D5B' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+}
+#sample {
+    background: var(--ember);
+    color: var(--void);
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+}
+
+#sample:hover { filter: brightness(1.1); }
+#sample:disabled { background: var(--panel); color: var(--ink-dim); cursor: wait; }
+
+#play {
+    display: block;
+    width: 100%;
+    max-width: 40rem;
+    margin: 1.5rem auto 0;
+}
+
+/* --- accesibilidad y responsive --- */
+
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+@media (max-width: 52rem) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-text { text-align: center; }
+    .hero-text p { margin-left: auto; margin-right: auto; }
+}
+
+#play.hidden { display: none; }
+
+/* --- rack horizontal --- */
+
+#history {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    max-width: 82rem;
+    margin: 3rem auto 5rem;
+    padding: 0.5rem 2rem 1.5rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+}
+
+.slot {
+    flex: 0 0 15rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1rem;
+    background: rgba(10, 3, 6, 0.72);
+    border: 1px solid var(--edge, #2A1820);
+    border-radius: 10px;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.slot-name {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--ember);
+}
+
+.slot-screen {
+    display: block;
+    width: 100%;
+    border-radius: 4px;
+    border: 1px solid rgba(232, 77, 91, 0.2);
+}
+
+.slot audio {
+    width: 100%;
+    height: 2.25rem;
+}
+
+/* la barra de scroll, a juego */
+#history::-webkit-scrollbar { height: 8px; }
+#history::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); border-radius: 4px; }
+#history::-webkit-scrollbar-thumb { background: var(--blood); border-radius: 4px; }
+
+#wave {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.author {
+    font-family: var(--display);
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-shadow: 0 0 15px rgba(232, 77, 91, 0.4);
+}
+
+.social img {
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+.social a {
+    display: flex;
+    opacity: 0.85;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.social a:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+.social img {
+    width: 1.5rem;
+    height: 1.5rem;
+}
