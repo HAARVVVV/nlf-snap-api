@@ -4,6 +4,8 @@ The service layer for [NLF-SNAP](https://github.com/HAARVVVV/NLF-SNAP), a condit
 
 ![demo](assets/demo.gif)
 
+🎥 **Video:** [`▶ Ver Demo`](https://github.com/user-attachments/assets/14f8ccfe-3eda-4c22-8ea9-e60bc844bbdd)
+
 ## What it does
 
 A `GET /generate/{percussion}` (where `{percussion}` is one of five classes: KICK, SNARE, HIHAT, TOM & PERC) endpoint runs the model, logs the
